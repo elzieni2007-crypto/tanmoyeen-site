@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+html{scroll-padding-top:84px}
 :root{--navy:#1c355f;--navy2:#13264a;--ink:#14233b;--blue:#0a6fa6;--sky:#19a7e6;--mint:#14b8a6;--sun:#f5b544;--muted:#5d6f84;--line:#e3eaf2;--bg:#f5f8fc;--card:#fff;--r:20px;--sh:0 18px 50px rgba(20,35,59,.09)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
 a{color:inherit;text-decoration:none}img{max-width:100%}.wrap{width:min(1180px,92%);margin:auto}
@@ -23,6 +24,10 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdro
 .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{display:flex;align-items:center;gap:10px}.brand img{width:38px;height:auto}.brand b{font-size:19px;color:var(--navy);display:block;line-height:1.2}.brand small{font-size:11px;color:var(--sky);font-weight:700}
 .links{display:flex;gap:24px;font-size:14px;font-weight:700;color:#41556c}.links a:hover{color:var(--blue)}
+.mbtn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
+.mnav{display:none}
+@media(max-width:980px){.mbtn{display:inline-flex;align-items:center;justify-content:center}.mnav.open{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:absolute;inset-inline:0;top:72px;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--sh);padding:12px 16px 16px;z-index:40}.mnav a{padding:12px 14px;border-radius:12px;background:var(--bg);font-weight:800;color:var(--navy);font-size:14.5px}.mnav a:active{background:#e8f4fb}header{position:sticky}}
+@media(max-width:620px){.nav .b-line{display:none}}
 /* الهيرو */
 .hero{background:radial-gradient(900px 420px at 85% -10%,rgba(25,167,230,.35),transparent 60%),radial-gradient(700px 400px at 0% 110%,rgba(20,184,166,.22),transparent 60%),linear-gradient(160deg,#13264a,#1c355f 55%,#0e4f78);color:#fff;padding:70px 0 90px;position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(to bottom,#000,transparent)}
@@ -106,13 +111,18 @@ footer{background:#0d1b33;color:#b8c7d8;padding:50px 0 24px;margin-top:80px}.fgr
 @media(max-width:620px){.grlist{grid-template-columns:1fr}.grbody{padding:20px}.gal{grid-template-columns:1fr 1fr;gap:10px}.gi span{display:none}.sup3{grid-template-columns:1fr}.supbody{padding:20px}.supurl{display:block;margin:10px 0 0}.nav .b-line{display:none}.hero{padding:44px 0 80px}.lead{font-size:15.5px}.hstats{gap:22px}.hstats b{font-size:23px}.numgrid{grid-template-columns:1fr 1fr}.num{border:0;border-top:1px solid var(--line)}.num:nth-child(-n+2){border-top:0}.num:last-child{grid-column:span 2}.num b{font-size:25px}.bento,.ogrid,.dirs,.steps,.contest{grid-template-columns:1fr}section{padding:60px 0}.join{padding:26px}.join h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
+<!-- قياس الزيارات: Google Analytics بنفس حساب Firebase بتاع تنمويين مصر -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WV6C05WHS1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WV6C05WHS1',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});</script>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#top"><img src="data:image/png;base64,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" alt="شعار تنمويين مصر"><div><b>تنمويين مصر</b><small>لكل تنموي في مصر</small></div></a>
   <nav class="links"><a href="#app">التطبيق</a><a href="#platforms">المنصات</a><a href="#opps">الفرص</a><a href="#suppliers">التوريدات</a><a href="#grants">منصة المنح</a><a href="#dirs">الأدلة</a><a href="#contests">المسابقات</a><a href="#orgs">للجهات</a><a href="#join">انضم لنا</a></nav>
-  <div style="display:flex;gap:8px"><a class="btn b-line" data-app="" target="_blank" rel="noopener">افتح التطبيق</a><a class="btn b-pri" href="https://play.google.com/store/apps/details?id=co.median.android.xlpkzqd" target="_blank" rel="noopener">حمّل التطبيق</a></div>
-</div></header>
+  <div style="display:flex;gap:8px;align-items:center"><button class="mbtn" id="mbtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mnav">☰</button><a class="btn b-line" data-app="" target="_blank" rel="noopener">افتح التطبيق</a><a class="btn b-pri" href="https://play.google.com/store/apps/details?id=co.median.android.xlpkzqd" target="_blank" rel="noopener">حمّل التطبيق</a></div>
+</div>
+<nav class="mnav" id="mnav" aria-label="أقسام الصفحة"><a href="#app">التطبيق</a><a href="#platforms">المنصات</a><a href="#opps">الفرص</a><a href="#suppliers">التوريدات</a><a href="#grants">منصة المنح</a><a href="#dirs">الأدلة</a><a href="#contests">المسابقات</a><a href="#orgs">للجهات</a><a href="#join">انضم لنا</a></nav>
+</header>
 
 <main id="top">
 <section class="hero"><div class="wrap hgrid">
@@ -121,7 +131,7 @@ footer{background:#0d1b33;color:#b8c7d8;padding:50px 0 24px;margin-top:80px}.fgr
     <h1>مجتمع ومنصات<br><em>كل العاملين في التنمية</em><br>والعمل الأهلي في مصر</h1>
     <p class="lead">تجمع تنمويين مصر الوظائف والمناقصات والفرص الاستشارية، وأدلة الاستشاريين والموردين والجمعيات، وتدريبات الأكاديمية، ومنصة فرص التمويل للجمعيات، في مكان واحد.</p>
     <div class="hbtns"><a class="btn b-pri" data-app="" target="_blank" rel="noopener">ابدأ من التطبيق ←</a><a class="btn b-ghost" href="#platforms">تعرّف على منصاتنا</a></div>
-    <div class="hstats"><div><b>+45 ألف</b><span>عضو في مجموعة فيسبوك</span></div><div><b>+2,000</b><span>عضو في مجتمع واتساب</span></div><div><b>منذ 2020</b><span>مسابقة أفضل جمعية سنويا</span></div></div>
+    <div class="hstats"><div><b data-n="fb">+45 ألف</b><span>عضو في مجموعة فيسبوك</span></div><div><b data-n="wa">+2,000</b><span>عضو في مجتمع واتساب</span></div><div><b data-n="since">منذ 2020</b><span>مسابقة أفضل جمعية سنويا</span></div></div>
   </div>
   <div class="live" aria-live="polite">
     <div class="live-h"><b>أحدث الوظائف على التطبيق</b><span>مباشر</span></div>
@@ -169,7 +179,7 @@ footer{background:#0d1b33;color:#b8c7d8;padding:50px 0 24px;margin-top:80px}.fgr
       <ul><li>وظائف المنظمات الدولية والجمعيات</li><li>مناقصات وفرص استشارية</li><li>أدلة الاستشاريين والموردين والجمعيات والمتطوعين</li><li>إشعارات بالفرص حسب مجالك ومحافظتك</li></ul>
       <span class="go">افتح التطبيق ←</span>
     </a>
-    <a class="pf span3 reveal" href="https://elzieni2007-crypto.github.io/tanmoyeen-platform/offer.html" target="_blank" rel="noopener">
+    <a class="pf span3 reveal" data-grants="offer.html" href="https://elzieni2007-crypto.github.io/tanmoyeen-platform/offer.html" target="_blank" rel="noopener">
       <span class="tag t-paid">اشتراك للجمعيات</span>
       <div class="ic" style="background:#e0f2fe">💰</div>
       <h3>منصة فرص التمويل والمنح</h3>
@@ -248,7 +258,7 @@ footer{background:#0d1b33;color:#b8c7d8;padding:50px 0 24px;margin-top:80px}.fgr
         <div>⬇️ <b>نسخة PDF</b><span>جاهزة للطباعة والإرسال</span></div>
       </div>
       <div class="why">💡 <b>لماذا هي باشتراك؟</b> كل خدمات تنمويين مصر مجانية، ما عدا هذه المنصة، لأنها تعمل بأدوات الذكاء الاصطناعي في البحث عن الفرص وإعداد المقترحات، والاشتراك يغطي تكلفة تشغيلها.</div>
-      <a class="btn b-navy" href="https://elzieni2007-crypto.github.io/tanmoyeen-platform/offer.html" target="_blank" rel="noopener">تفاصيل المنصة والاشتراك ←</a>
+      <a class="btn b-navy" data-grants="offer.html" href="https://elzieni2007-crypto.github.io/tanmoyeen-platform/offer.html" target="_blank" rel="noopener">تفاصيل المنصة والاشتراك ←</a>
     </div>
   </div>
 </div></section>
@@ -284,8 +294,8 @@ footer{background:#0d1b33;color:#b8c7d8;padding:50px 0 24px;margin-top:80px}.fgr
 <section id="contests" style="padding-top:20px"><div class="wrap">
   <div class="sh reveal"><div class="kick">مبادرات المجتمع</div><h2>نحتفي بمن يصنعون الفرق</h2><p>مسابقات سنوية يصوّت فيها مجتمع تنمويين مصر بنفسه.</p></div>
   <div class="contest">
-    <div class="ct ct1 reveal"><h3>أفضل جمعية</h3><div class="big">222 جمعية</div><p>من 23 محافظة في دورة 2026. تُقام المسابقة سنويا منذ 2020، ويتم التصويت عبر مجموعة تنمويين مصر على فيسبوك.</p><a class="btn b-ghost" data-app="assoc.html" target="_blank" rel="noopener">الجمعيات المشاركة ←</a></div>
-    <div class="ct ct2 reveal"><h3>أفضل متطوع</h3><div class="big" id="volBig">+300 متطوع</div><p>مسابقة جديدة في 2026 تحتفي بالمتطوعين في كل المحافظات، ويحصل كل مشارك على شهادة مشاركة باسمه.</p><a class="btn b-ghost" data-app="volunteer.html" target="_blank" rel="noopener">صوّت أو شارك ←</a></div>
+    <div class="ct ct1 reveal"><h3>أفضل جمعية</h3><div class="big" data-n="ngo_contest">222 جمعية</div><p data-n="ngo_contest_note">من 23 محافظة في دورة 2026. تُقام المسابقة سنويا منذ 2020، ويتم التصويت عبر مجموعة تنمويين مصر على فيسبوك.</p><a class="btn b-ghost" data-app="assoc.html" target="_blank" rel="noopener">الجمعيات المشاركة ←</a></div>
+    <div class="ct ct2 reveal"><h3>أفضل متطوع</h3><div class="big" id="volBig" data-n="vol_contest">+300 متطوع</div><p>مسابقة جديدة في 2026 تحتفي بالمتطوعين في كل المحافظات، ويحصل كل مشارك على شهادة مشاركة باسمه.</p><a class="btn b-ghost" data-app="volunteer.html" target="_blank" rel="noopener">صوّت أو شارك ←</a></div>
   </div>
 </div></section>
 
@@ -302,7 +312,7 @@ footer{background:#0d1b33;color:#b8c7d8;padding:50px 0 24px;margin-top:80px}.fgr
 <section id="join"><div class="wrap"><div class="banner44 reveal"><img src="community-44k.webp" alt="مجتمع تنمويين مصر وصل إلى 45 ألف عضو" loading="lazy" width="1600" height="594"></div><div class="join reveal">
   <div><h2>ابقَ قريبا من فرص القطاع</h2><p>انضم إلى مجتمع تنمويين مصر عبر المنصة التي تناسبك، وتابع الفرص أولا بأول.</p></div>
   <div class="chan">
-    <a class="ch" href="https://www.facebook.com/groups/346107035759429/" target="_blank" rel="noopener"><span class="e">👥</span><span><b>مجموعة تنمويين مصر على فيسبوك</b><small>أكتر من 45 ألف عضو</small></span></a>
+    <a class="ch" href="https://www.facebook.com/groups/346107035759429/" target="_blank" rel="noopener"><span class="e">👥</span><span><b>مجموعة تنمويين مصر على فيسبوك</b><small>أكتر من <span data-n="fb_short">45 ألف</span> عضو</small></span></a>
     <a class="ch" href="https://play.google.com/store/apps/details?id=co.median.android.xlpkzqd" target="_blank" rel="noopener"><span class="e">📲</span><span><b>تطبيق تنمويين مصر على Google Play</b><small>الفرص والإشعارات على هاتفك</small></span></a>
     <a class="ch" href="mailto:info@tanmoyeenmasr.com"><span class="e">✉️</span><span><b>info@tanmoyeenmasr.com</b><small>للشراكات والتواصل</small></span></a>
   </div>
@@ -312,7 +322,7 @@ footer{background:#0d1b33;color:#b8c7d8;padding:50px 0 24px;margin-top:80px}.fgr
 <footer><div class="wrap">
   <div class="fgrid">
     <div class="fb"><a class="brand" href="#top"><img src="data:image/png;base64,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" alt=""><div><b style="color:#fff">تنمويين مصر</b><small>لكل تنموي في مصر</small></div></a><p>مجتمع ومنصات رقمية للعاملين في التنمية والعمل الأهلي في مصر. ننشر الفرص بمصادرها الأصلية، ويتم التقديم لدى الجهة المعلنة.</p></div>
-    <div><h5>المنصات</h5><a data-app="" target="_blank" rel="noopener">تطبيق تنمويين مصر</a><a href="https://elzieni2007-crypto.github.io/tanmoyeen-platform/offer.html" target="_blank" rel="noopener">منصة فرص التمويل والمنح</a><a data-app="academy.html" target="_blank" rel="noopener">أكاديمية تنمويين مصر</a><a href="https://suppliers.tanmoyeenmasr.com" target="_blank" rel="noopener">منصة التوريدات والاستشارات</a><a data-app="donor-guide.html" target="_blank" rel="noopener">دليل متطلبات المانحين</a></div>
+    <div><h5>المنصات</h5><a data-app="" target="_blank" rel="noopener">تطبيق تنمويين مصر</a><a data-grants="offer.html" href="https://elzieni2007-crypto.github.io/tanmoyeen-platform/offer.html" target="_blank" rel="noopener">منصة فرص التمويل والمنح</a><a data-app="academy.html" target="_blank" rel="noopener">أكاديمية تنمويين مصر</a><a href="https://suppliers.tanmoyeenmasr.com" target="_blank" rel="noopener">منصة التوريدات والاستشارات</a><a data-app="donor-guide.html" target="_blank" rel="noopener">دليل متطلبات المانحين</a></div>
     <div><h5>الفرص</h5><a data-app="?form=jobs" target="_blank" rel="noopener">الوظائف</a><a data-app="?form=tenders" target="_blank" rel="noopener">المناقصات والاستشارات</a><a data-app="?form=job" target="_blank" rel="noopener">انشر وظيفة</a><a data-app="?form=tender" target="_blank" rel="noopener">انشر مناقصة</a></div>
     <div><h5>تواصل</h5><a href="mailto:info@tanmoyeenmasr.com">info@tanmoyeenmasr.com</a><a href="mailto:support@tanmoyeenmasr.com">support@tanmoyeenmasr.com</a><a data-app="privacy-policy.html" target="_blank" rel="noopener">سياسة الخصوصية</a><a data-app="child-safety.html" target="_blank" rel="noopener">معايير حماية الأطفال</a></div>
   </div>
@@ -322,6 +332,16 @@ footer{background:#0d1b33;color:#b8c7d8;padding:50px 0 24px;margin-top:80px}.fgr
 <script>
 // عنوان التطبيق في مكان واحد: لو التطبيق اتنقل على app.tanmoyeenmasr.com غيّر السطر ده بس
 var APP='https://elzieni2007-crypto.github.io/tanmoyeen-masr/';
+// منصة المنح في مكان واحد: لما grants.tanmoyeenmasr.com يشتغل غيّر السطر ده بس
+var GRANTS='https://elzieni2007-crypto.github.io/tanmoyeen-platform/';
+document.querySelectorAll('[data-grants]').forEach(function(a){ a.href=GRANTS+a.getAttribute('data-grants'); });
+// قايمة الموبايل
+(function(){var b=document.getElementById('mbtn'),m=document.getElementById('mnav');if(!b||!m)return;function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'✕':'☰';}
+b.onclick=function(){set(!m.classList.contains('open'));};m.querySelectorAll('a').forEach(function(a){a.onclick=function(){set(false);};});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&e.target!==b)set(false);});})();
+// الأرقام اللي بتتكتب بالإيد (فيسبوك وواتساب والمسابقات) في ملف واحد: site-stats.json
+fetch('site-stats.json?v='+Date.now().toString().slice(0,7)).then(function(r){return r.ok?r.json():null;}).then(function(j){ if(!j||!j.numbers) return;
+  Object.keys(j.numbers).forEach(function(k){ var v=j.numbers[k]; if(v==null||v==='') return; document.querySelectorAll('[data-n="'+k+'"]').forEach(function(el){ el.textContent=v; }); }); }).catch(function(){});
 var FS='https://firestore.googleapis.com/v1/projects/tanmoyeen-masr26/databases/(default)/documents';
 document.querySelectorAll('[data-app]').forEach(function(a){ a.href=APP+a.getAttribute('data-app'); });
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -370,5 +390,12 @@ document.querySelectorAll('.tab').forEach(function(b){ b.onclick=function(){ doc
 // ظهور الأقسام مع النزول
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });},{threshold:.12}):null;
 document.querySelectorAll('.reveal').forEach(function(el){ io?io.observe(el):el.classList.add('in'); });
+
+// قياس الضغط على المنصات: نعرف الزوار بيروحوا فين من الموقع
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;var h=a.href||'',t='';
+  if(a.hasAttribute('data-grants')||/tanmoyeen-platform|grants\./.test(h))t='grants';else if(/suppliers\./.test(h))t='suppliers';else if(/play\.google/.test(h))t='google_play';else if(/facebook\.com/.test(h))t='facebook';else if(/chat\.whatsapp|wa\.me/.test(h))t='whatsapp';
+  else if(a.hasAttribute('data-app')||h.indexOf(APP)===0){var f=a.getAttribute('data-app')||'';t=/[?&]job=/.test(h)?'app_job':/[?&]tender=/.test(h)?'app_tender':f?'app_'+f.replace(/\.html.*$/,'').replace(/[^\w]+/g,'_').slice(0,30):'app';}
+  else if(/^mailto:/.test(h))t='email';else if(h.indexOf('#')>-1&&a.closest('nav'))t='menu';if(!t)return;
+  var sec=a.closest('section');gtag('event','cta_click',{target:t,section:(sec&&sec.id)||'header',link_text:(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,60)});},true);
 </script>
 </body></html>

@@ -1,0 +1,42 @@
+name: ترجمة النسخة الإنجليزية
+
+# أي تعديل في index.html أو site-stats.json: النصوص العربية الجديدة أو المتعدّلة بتتترجم وتتحفظ في en.json
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'site-stats.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: translate
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: ترجمة النصوص الجديدة
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 scripts/translate.py
+      - name: حفظ en.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet en.json; then echo "مافيش ترجمات جديدة"; exit 0; fi
+          git config user.name "tanmoyeen-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add en.json
+          git commit -m "ترجمة تلقائية للنصوص الجديدة"
+          git pull --rebase -q origin main
+          git push origin HEAD:main
+          # التحديث اللي بيعمله الـ bot مش بيشغّل Pages لوحده، فبنطلب نشر جديد
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || true
